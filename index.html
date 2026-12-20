@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Inkspire – Share Your Stories</title>
+  <meta name="description" content="Inkspire is a friendly blogging community. Write, read and discuss stories.">
+  <!-- Custom favicon: a sage nib on a charcoal tile -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b2d2a'/%3E%3Cpath d='M32 10c8 10 12 18 12 26 0 6-4 10-8 12v6h-8v-6c-4-2-8-6-8-12 0-8 4-16 12-26z' fill='%23a9bfa5'/%3E%3Ccircle cx='32' cy='34' r='3' fill='%232b2d2a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="logo" href="#home" aria-label="Inkspire home">
+      <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2b2d2a"/><path d="M32 10c8 10 12 18 12 26 0 6-4 10-8 12v6h-8v-6c-4-2-8-6-8-12 0-8 4-16 12-26z" fill="#a9bfa5"/><circle cx="32" cy="34" r="3" fill="#2b2d2a"/></svg>
+      <span>Inkspire</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#home">Stories</a>
+      <a href="#about">About</a>
+      <a class="btn" href="#write">Write a story</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- HOME VIEW -->
+    <section id="view-home" aria-labelledby="hero-title">
+      <div class="hero">
+        <h1 id="hero-title">Stories make us closer.</h1>
+        <p>Inkspire is a small, friendly corner of the internet where people share what they are learning, making and living. Read something new, write your own, and start a conversation.</p>
+        <a class="btn" href="#write">Write a story</a>
+      </div>
+
+      <div class="toolbar">
+        <form role="search" id="search-form" aria-label="Search stories">
+          <label for="search" class="sr">Search stories by title, author or keyword</label>
+          <input id="search" type="search" placeholder="Search by title, author or keyword" autocomplete="off">
+        </form>
+        <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      </div>
+
+      <h2 class="section-title">Latest stories</h2>
+      <p id="result-count" class="muted" role="status" aria-live="polite"></p>
+      <div id="post-grid" class="grid"></div>
+      <div id="empty" class="empty" hidden>
+        <h3>No stories found</h3>
+        <p>Try a different word or category, or be the first to write about it.</p>
+        <button class="btn ghost" id="clear-filters" type="button">Clear search and filters</button>
+      </div>
+    </section>
+
+    <!-- READ VIEW -->
+    <section id="view-post" aria-live="polite" hidden></section>
+
+    <!-- WRITE VIEW -->
+    <section id="view-write" aria-labelledby="write-title" hidden>
+      <div class="narrow">
+        <a class="back" href="#home">Back to stories</a>
+        <h1 id="write-title">Write a story</h1>
+        <form id="post-form" novalidate>
+          <div class="field">
+            <label for="f-title">Title</label>
+            <input id="f-title" name="title" type="text" maxlength="100" required aria-describedby="e-title">
+            <p class="error" id="e-title" role="alert"></p>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="f-author">Your name</label>
+              <input id="f-author" name="author" type="text" maxlength="50" required autocomplete="name" aria-describedby="e-author">
+              <p class="error" id="e-author" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="f-category">Category</label>
+              <select id="f-category" name="category" required aria-describedby="e-category"></select>
+              <p class="error" id="e-category" role="alert"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-desc">Short description</label>
+            <input id="f-desc" name="description" type="text" maxlength="160" required aria-describedby="e-desc">
+            <p class="hint">One or two sentences shown on the story card.</p>
+            <p class="error" id="e-desc" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-content">Story</label>
+            <textarea id="f-content" name="content" rows="12" required aria-describedby="e-content"></textarea>
+            <p class="hint">Leave a blank line between paragraphs.</p>
+            <p class="error" id="e-content" role="alert"></p>
+          </div>
+          <button class="btn" type="submit">Publish</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="about">
+    <div class="foot-grid">
+      <div>
+        <h2>About Inkspire</h2>
+        <p>Inkspire is a community blog for curious people. Anyone can publish a story, and anyone can leave a thoughtful comment. Everything on this demo is saved in your own browser.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <p><a href="#home">All stories</a><br><a href="#write">Write a story</a></p>
+      </div>
+    </div>
+    <p class="copy">&copy; <span id="year">2026</span> Inkspire. Share your stories.</p>
+  </footer>
+
+  <!-- Accessible confirmation dialog for deleting posts -->
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Delete this story?</h2>
+      <p>This also removes its comments and can’t be undone.</p>
+      <div class="actions">
+        <button class="btn ghost" value="cancel">Keep story</button>
+        <button class="btn danger" value="ok">Delete story</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
